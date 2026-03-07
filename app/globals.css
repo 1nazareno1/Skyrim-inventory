@@ -143,3 +143,12 @@
   background: oklch(0.45 0.01 240);
   border-radius: 2px;
 }
+
+/* Ocultar scrollbar para tabs horizontales en mobile */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

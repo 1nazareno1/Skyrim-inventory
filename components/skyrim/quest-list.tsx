@@ -7,6 +7,8 @@
  * - Misiones Activas: misiones pendientes de completar
  * - Misiones Cumplidas: misiones ya completadas (con indicador verde)
  * 
+ * Responsivo: Ajusta padding y tamano de fuentes en mobile
+ * 
  * Props:
  * - activeItems: Array de misiones activas
  * - completedItems: Array de misiones completadas
@@ -45,8 +47,8 @@ function QuestItem({ item, isActive, isCompleted, onSelect }: QuestItemProps) {
       <button
         onClick={() => onSelect(item.id)}
         className={`
-          w-full text-left px-3 py-2.5 transition-all duration-200 group
-          flex items-center gap-3 relative
+          w-full text-left px-3 py-2 md:py-2.5 transition-all duration-200 group
+          flex items-center gap-2 md:gap-3 relative
           ${isActive
             ? 'bg-[var(--gold)]/10 text-[var(--parchment)]'
             : 'text-foreground/70 hover:bg-white/5 hover:text-foreground'
@@ -58,7 +60,7 @@ function QuestItem({ item, isActive, isCompleted, onSelect }: QuestItemProps) {
         {/* Indicador visual: diamante (activa) o circulo (completada) */}
         <span
           className={`
-            flex-shrink-0 w-2 h-2 transition-all duration-200
+            flex-shrink-0 w-1.5 h-1.5 md:w-2 md:h-2 transition-all duration-200
             ${isCompleted
               ? 'rotate-0 rounded-full'
               : 'rotate-45'
@@ -74,20 +76,20 @@ function QuestItem({ item, isActive, isCompleted, onSelect }: QuestItemProps) {
         />
 
         {/* Contenido del item: titulo, ubicacion y fecha */}
-        <span className="flex flex-col gap-0.5 min-w-0">
+        <span className="flex flex-col gap-0.5 min-w-0 flex-1">
           <span
             className={`
-              text-sm font-sans font-600 tracking-widest uppercase leading-none truncate
+              text-[13px] md:text-sm font-sans font-600 tracking-widest uppercase leading-none truncate
               ${isActive ? 'text-[var(--gold)]' : ''}
               ${isCompleted && !isActive ? 'line-through decoration-green-600/50' : ''}
             `}
           >
             {item.questTitle}
           </span>
-          <span className="text-[10px] font-sans tracking-wider uppercase text-muted-foreground truncate">
+          <span className="text-[9px] md:text-[10px] font-sans tracking-wider uppercase text-muted-foreground truncate">
             {item.location}
           </span>
-          <span className="text-[9px] font-sans tracking-wide text-muted-foreground/60">
+          <span className="text-[8px] md:text-[9px] font-sans tracking-wide text-muted-foreground/60">
             {item.date}
           </span>
         </span>
@@ -102,10 +104,15 @@ function QuestItem({ item, isActive, isCompleted, onSelect }: QuestItemProps) {
 
         {/* Checkmark para misiones completadas */}
         {isCompleted && (
-          <span className="ml-auto text-green-500/70 text-xs" aria-label="Completada">
+          <span className="ml-auto text-green-500/70 text-xs flex-shrink-0" aria-label="Completada">
             ✓
           </span>
         )}
+
+        {/* Flecha indicadora en mobile */}
+        <span className="md:hidden text-muted-foreground/30 text-xs flex-shrink-0" aria-hidden="true">
+          →
+        </span>
       </button>
     </li>
   )
@@ -123,21 +130,21 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
       {/* ============================================================= */}
       {/* SECCION: Misiones Activas                                     */}
       {/* ============================================================= */}
-      <div className="px-4 py-3 mb-1 border-b border-[var(--skyrim-border)]">
-        <p className="text-[10px] font-sans font-600 tracking-[0.25em] text-[var(--gold-dim)] uppercase">
+      <div className="px-3 md:px-4 py-2 md:py-3 mb-1 border-b border-[var(--skyrim-border)]">
+        <p className="text-[9px] md:text-[10px] font-sans font-600 tracking-[0.25em] text-[var(--gold-dim)] uppercase">
           Misiones Activas
         </p>
       </div>
 
       {/* Categoria */}
-      <div className="px-4 py-1 mb-1">
-        <p className="text-[9px] font-sans tracking-[0.3em] text-muted-foreground uppercase opacity-60">
+      <div className="px-3 md:px-4 py-1 mb-1">
+        <p className="text-[8px] md:text-[9px] font-sans tracking-[0.3em] text-muted-foreground uppercase opacity-60">
           Misc
         </p>
       </div>
 
       {/* Lista de misiones activas */}
-      <ul className="flex flex-col gap-0.5 px-2">
+      <ul className="flex flex-col gap-0.5 px-1 md:px-2">
         {activeItems.map((item) => (
           <QuestItem
             key={item.id}
@@ -154,15 +161,15 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
       {/* ============================================================= */}
       {completedItems.length > 0 && (
         <>
-          <div className="px-4 py-3 mt-4 mb-1 border-t border-b border-[var(--skyrim-border)]">
-            <p className="text-[10px] font-sans font-600 tracking-[0.25em] text-green-600/80 uppercase flex items-center gap-2">
+          <div className="px-3 md:px-4 py-2 md:py-3 mt-3 md:mt-4 mb-1 border-t border-b border-[var(--skyrim-border)]">
+            <p className="text-[9px] md:text-[10px] font-sans font-600 tracking-[0.25em] text-green-600/80 uppercase flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-green-600/70" aria-hidden="true" />
               Misiones Cumplidas
             </p>
           </div>
 
           {/* Lista de misiones completadas */}
-          <ul className="flex flex-col gap-0.5 px-2 flex-1 overflow-y-auto skyrim-scrollbar">
+          <ul className="flex flex-col gap-0.5 px-1 md:px-2 flex-1 overflow-y-auto skyrim-scrollbar">
             {completedItems.map((item) => (
               <QuestItem
                 key={item.id}
@@ -177,9 +184,9 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
       )}
 
       {/* ============================================================= */}
-      {/* PIE: Atajos de teclado                                        */}
+      {/* PIE: Atajos de teclado (oculto en mobile)                     */}
       {/* ============================================================= */}
-      <div className="mt-auto px-4 py-3 border-t border-[var(--skyrim-border)]">
+      <div className="mt-auto px-3 md:px-4 py-2 md:py-3 border-t border-[var(--skyrim-border)] hidden md:block">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             <span className="text-[9px] font-sans tracking-widest text-muted-foreground/50 uppercase">
@@ -192,6 +199,13 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Hint tactil en mobile */}
+      <div className="mt-auto px-3 py-2 border-t border-[var(--skyrim-border)] md:hidden">
+        <p className="text-[9px] font-sans tracking-widest text-muted-foreground/40 uppercase text-center">
+          Toca una mision para ver detalles
+        </p>
       </div>
     </nav>
   )
