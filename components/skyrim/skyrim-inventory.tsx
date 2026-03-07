@@ -1,14 +1,18 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { inventoryData, completedQuestsData } from '@/components/skyrim/inventory-data'
 import { QuestList } from '@/components/skyrim/quest-list'
 import { RingView } from '@/components/skyrim/ring-view'
 import { StatsCard } from '@/components/skyrim/stats-card'
+import { ArmorView } from '@/components/skyrim/armor-view'
+
+type Tab = 'Armas' | 'Armadura' | 'Pociones' | 'Misceláneo' | 'Misiones'
 
 export function SkyrimInventory() {
   const allItems = [...inventoryData, ...completedQuestsData]
+  const [activeTab, setActiveTab] = useState<Tab>('Misiones')
   const [activeId, setActiveId] = useState(inventoryData[0].id)
   const [displayId, setDisplayId] = useState(inventoryData[0].id)
   const [visible, setVisible] = useState(true)
@@ -63,16 +67,17 @@ export function SkyrimInventory() {
         <div className="flex items-center gap-4">
           {/* Tab indicators */}
           {['Armas', 'Armadura', 'Pociones', 'Misceláneo', 'Misiones'].map((tab) => (
-            <span
+            <button
               key={tab}
+              onClick={() => setActiveTab(tab as Tab)}
               className={`text-[10px] font-sans font-600 tracking-[0.25em] uppercase px-3 py-1 transition-colors ${
-                tab === 'Misiones'
+                tab === activeTab
                   ? 'text-[var(--gold)] border-b-2 border-[var(--gold)]'
-                  : 'text-muted-foreground/50 hover:text-muted-foreground cursor-pointer'
+                  : 'text-muted-foreground/50 hover:text-muted-foreground'
               }`}
             >
               {tab}
-            </span>
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
@@ -89,46 +94,59 @@ export function SkyrimInventory() {
 
       {/* Main body */}
       <div className="relative z-10 flex flex-1 overflow-hidden">
-        {/* Left column (30%) — Quest list */}
-        <aside
-          className="w-[30%] flex-shrink-0 flex flex-col overflow-hidden"
-          style={{
-            background: 'oklch(0.07 0.007 235 / 0.88)',
-            borderRight: '1px solid var(--skyrim-border)',
-          }}
-          aria-label="Lista de misiones"
-        >
-          <QuestList
-            activeItems={inventoryData}
-            completedItems={completedQuestsData}
-            activeId={activeId}
-            onSelect={handleSelect}
-          />
-        </aside>
+        {activeTab === 'Armadura' ? (
+          <ArmorView items={allItems} />
+        ) : activeTab === 'Misiones' ? (
+          <>
+            {/* Left column (30%) — Quest list */}
+            <aside
+              className="w-[30%] flex-shrink-0 flex flex-col overflow-hidden"
+              style={{
+                background: 'oklch(0.07 0.007 235 / 0.88)',
+                borderRight: '1px solid var(--skyrim-border)',
+              }}
+              aria-label="Lista de misiones"
+            >
+              <QuestList
+                activeItems={inventoryData}
+                completedItems={completedQuestsData}
+                activeId={activeId}
+                onSelect={handleSelect}
+              />
+            </aside>
 
-        {/* Right column (70%) — Ring display + lore */}
-        <section
-          className="flex-1 relative flex items-center justify-center overflow-hidden"
-          style={{ background: 'oklch(0.055 0.005 235 / 0.6)' }}
-          aria-label="Vista del objeto"
-        >
-          {/* Subtle center glow */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background: 'radial-gradient(ellipse 60% 50% at 50% 50%, oklch(0.78 0.12 80 / 0.03) 0%, transparent 70%)',
-            }}
-            aria-hidden="true"
-          />
-
-          {/* Ring view with fade */}
-          <div className="w-full h-full flex items-center justify-center pb-16">
-            <RingView item={displayItem} visible={visible} />
+            {/* Right column (70%) — Ring display + lore */}
+            <section
+              className="flex-1 relative flex items-center justify-center overflow-hidden"
+              style={{ background: 'oklch(0.055 0.005 235 / 0.6)' }}
+              aria-label="Vista del objeto"
+            >
+              <div
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background: 'radial-gradient(ellipse 60% 50% at 50% 50%, oklch(0.78 0.12 80 / 0.03) 0%, transparent 70%)',
+                }}
+                aria-hidden="true"
+              />
+              <div className="w-full h-full flex items-center justify-center pb-16">
+                <RingView item={displayItem} visible={visible} />
+              </div>
+              <StatsCard item={displayItem} visible={visible} />
+            </section>
+          </>
+        ) : (
+          /* Placeholder for other tabs */
+          <div className="flex-1 flex flex-col items-center justify-center gap-4">
+            <div
+              className="w-16 h-16 rotate-45 opacity-10"
+              style={{ border: '2px solid var(--gold)' }}
+              aria-hidden="true"
+            />
+            <p className="text-[11px] font-sans tracking-[0.3em] uppercase text-muted-foreground/30 text-center">
+              {activeTab} — Sin objetos
+            </p>
           </div>
-
-          {/* Stats card — bottom right */}
-          <StatsCard item={displayItem} visible={visible} />
-        </section>
+        )}
       </div>
 
       {/* Bottom hint bar */}
