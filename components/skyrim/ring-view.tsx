@@ -1,13 +1,33 @@
+/**
+ * =========================================================================
+ * RING VIEW - Vista del anillo seleccionado
+ * =========================================================================
+ * 
+ * Componente que muestra la imagen del anillo con animacion flotante
+ * y el texto de lore (descripcion) en un panel con estilo de pergamino.
+ * 
+ * Props:
+ * - item: Objeto InventoryItem con los datos del anillo
+ * - visible: Controla la visibilidad con transicion fade
+ * =========================================================================
+ */
+
 'use client'
 
 import Image from 'next/image'
 import { InventoryItem } from './inventory-data'
 
+// ---------------------------------------------------------------------
+// Tipos de propiedades del componente
+// ---------------------------------------------------------------------
 interface RingViewProps {
   item: InventoryItem
   visible: boolean
 }
 
+// ---------------------------------------------------------------------
+// Componente principal
+// ---------------------------------------------------------------------
 export function RingView({ item, visible }: RingViewProps) {
   return (
     <div
@@ -16,29 +36,34 @@ export function RingView({ item, visible }: RingViewProps) {
       }`}
       key={item.id}
     >
-      {/* Ring image with float animation */}
+      {/* ----------------------------------------------------------------- */}
+      {/* SECCION: Imagen del anillo con animacion flotante                 */}
+      {/* ----------------------------------------------------------------- */}
       <div className="relative flex items-center justify-center w-full max-w-xs md:max-w-sm lg:max-w-md xl:max-w-lg aspect-square">
-        {/* Glow behind ring */}
+        {/* Brillo difuso detras del anillo */}
         <div
-          className="absolute inset-0 rounded-full blur-3xl opacity-20"
+          className="absolute inset-0 rounded-full blur-3xl opacity-15"
           style={{
-            background: 'radial-gradient(circle, oklch(0.78 0.12 80) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, oklch(0.95 0.01 240) 0%, transparent 70%)',
           }}
           aria-hidden="true"
         />
+        {/* Contenedor con animacion float definida en globals.css */}
         <div className="animate-float relative z-10 w-full h-full">
           <Image
             src={item.imageUrl}
             alt={`${item.ringName} — artefacto legendario`}
             fill
-            className="object-contain drop-shadow-[0_0_40px_oklch(0.78_0.12_80/0.3)]"
+            className="object-contain drop-shadow-[0_0_40px_oklch(0.95_0.01_240/0.25)]"
             priority
             sizes="(max-width: 768px) 80vw, (max-width: 1200px) 40vw, 500px"
           />
         </div>
       </div>
 
-      {/* Lore text */}
+      {/* ----------------------------------------------------------------- */}
+      {/* SECCION: Texto de lore en panel estilo pergamino                  */}
+      {/* ----------------------------------------------------------------- */}
       <div className="mt-6 max-w-lg px-4 text-center">
         <div
           className="relative px-6 py-4"
@@ -47,12 +72,13 @@ export function RingView({ item, visible }: RingViewProps) {
             border: '1px solid var(--skyrim-border)',
           }}
         >
-          {/* Corner ornaments */}
+          {/* Ornamentos de esquina (diamantes decorativos) */}
           <span className="absolute top-1 left-1 text-[var(--gold-dim)] text-xs opacity-60" aria-hidden="true">◆</span>
           <span className="absolute top-1 right-1 text-[var(--gold-dim)] text-xs opacity-60" aria-hidden="true">◆</span>
           <span className="absolute bottom-1 left-1 text-[var(--gold-dim)] text-xs opacity-60" aria-hidden="true">◆</span>
           <span className="absolute bottom-1 right-1 text-[var(--gold-dim)] text-xs opacity-60" aria-hidden="true">◆</span>
 
+          {/* Texto descriptivo del objeto */}
           <p className="font-serif italic text-sm leading-relaxed text-foreground/80 text-pretty">
             {item.lore}
           </p>

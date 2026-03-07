@@ -1,7 +1,27 @@
+/**
+ * =========================================================================
+ * QUEST LIST - Lista de misiones del inventario
+ * =========================================================================
+ * 
+ * Componente que muestra la lista de misiones dividida en dos secciones:
+ * - Misiones Activas: misiones pendientes de completar
+ * - Misiones Cumplidas: misiones ya completadas (con indicador verde)
+ * 
+ * Props:
+ * - activeItems: Array de misiones activas
+ * - completedItems: Array de misiones completadas
+ * - activeId: ID de la mision actualmente seleccionada
+ * - onSelect: Callback cuando se selecciona una mision
+ * =========================================================================
+ */
+
 'use client'
 
 import { InventoryItem } from './inventory-data'
 
+// ---------------------------------------------------------------------
+// Tipos de propiedades de los componentes
+// ---------------------------------------------------------------------
 interface QuestListProps {
   activeItems: InventoryItem[]
   completedItems: InventoryItem[]
@@ -9,17 +29,17 @@ interface QuestListProps {
   onSelect: (id: string) => void
 }
 
-function QuestItem({
-  item,
-  isActive,
-  isCompleted,
-  onSelect,
-}: {
+interface QuestItemProps {
   item: InventoryItem
   isActive: boolean
   isCompleted: boolean
   onSelect: (id: string) => void
-}) {
+}
+
+// ---------------------------------------------------------------------
+// Componente: Item individual de mision
+// ---------------------------------------------------------------------
+function QuestItem({ item, isActive, isCompleted, onSelect }: QuestItemProps) {
   return (
     <li>
       <button
@@ -35,7 +55,7 @@ function QuestItem({
         `}
         aria-current={isActive ? 'page' : undefined}
       >
-        {/* Indicator */}
+        {/* Indicador visual: diamante (activa) o circulo (completada) */}
         <span
           className={`
             flex-shrink-0 w-2 h-2 transition-all duration-200
@@ -53,6 +73,7 @@ function QuestItem({
           aria-hidden="true"
         />
 
+        {/* Contenido del item: titulo, ubicacion y fecha */}
         <span className="flex flex-col gap-0.5 min-w-0">
           <span
             className={`
@@ -71,7 +92,7 @@ function QuestItem({
           </span>
         </span>
 
-        {/* Active glow line */}
+        {/* Linea lateral brillante cuando esta activo */}
         {isActive && (
           <span
             className="absolute left-0 top-0 bottom-0 w-0.5 bg-[var(--gold)] shadow-[0_0_6px_var(--gold)]"
@@ -79,7 +100,7 @@ function QuestItem({
           />
         )}
 
-        {/* Completed check */}
+        {/* Checkmark para misiones completadas */}
         {isCompleted && (
           <span className="ml-auto text-green-500/70 text-xs" aria-label="Completada">
             ✓
@@ -90,25 +111,32 @@ function QuestItem({
   )
 }
 
+// ---------------------------------------------------------------------
+// Componente principal: Lista completa de misiones
+// ---------------------------------------------------------------------
 export function QuestList({ activeItems, completedItems, activeId, onSelect }: QuestListProps) {
   return (
     <nav
       className="flex flex-col w-full h-full"
       aria-label="Lista de misiones"
     >
-      {/* Active Quests Section */}
+      {/* ============================================================= */}
+      {/* SECCION: Misiones Activas                                     */}
+      {/* ============================================================= */}
       <div className="px-4 py-3 mb-1 border-b border-[var(--skyrim-border)]">
         <p className="text-[10px] font-sans font-600 tracking-[0.25em] text-[var(--gold-dim)] uppercase">
           Misiones Activas
         </p>
       </div>
 
+      {/* Categoria */}
       <div className="px-4 py-1 mb-1">
         <p className="text-[9px] font-sans tracking-[0.3em] text-muted-foreground uppercase opacity-60">
           Misc
         </p>
       </div>
 
+      {/* Lista de misiones activas */}
       <ul className="flex flex-col gap-0.5 px-2">
         {activeItems.map((item) => (
           <QuestItem
@@ -121,7 +149,9 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
         ))}
       </ul>
 
-      {/* Completed Quests Section */}
+      {/* ============================================================= */}
+      {/* SECCION: Misiones Cumplidas                                   */}
+      {/* ============================================================= */}
       {completedItems.length > 0 && (
         <>
           <div className="px-4 py-3 mt-4 mb-1 border-t border-b border-[var(--skyrim-border)]">
@@ -131,6 +161,7 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
             </p>
           </div>
 
+          {/* Lista de misiones completadas */}
           <ul className="flex flex-col gap-0.5 px-2 flex-1 overflow-y-auto skyrim-scrollbar">
             {completedItems.map((item) => (
               <QuestItem
@@ -145,7 +176,9 @@ export function QuestList({ activeItems, completedItems, activeId, onSelect }: Q
         </>
       )}
 
-      {/* Bottom hints */}
+      {/* ============================================================= */}
+      {/* PIE: Atajos de teclado                                        */}
+      {/* ============================================================= */}
       <div className="mt-auto px-4 py-3 border-t border-[var(--skyrim-border)]">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">

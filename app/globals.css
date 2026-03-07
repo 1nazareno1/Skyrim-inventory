@@ -38,12 +38,12 @@
   --sidebar-accent-foreground: oklch(0.75 0.05 80);
   --sidebar-border: oklch(0.25 0.015 240);
   --sidebar-ring: oklch(0.72 0.12 78);
-  /* Skyrim-specific tokens */
-  --gold: oklch(0.78 0.12 80);
-  --gold-dim: oklch(0.62 0.1 78);
-  --parchment: oklch(0.88 0.025 85);
+  /* Skyrim-specific tokens - Paleta blanca estilo Skyrim */
+  --gold: oklch(0.92 0.01 240);
+  --gold-dim: oklch(0.70 0.01 240);
+  --parchment: oklch(0.95 0.005 240);
   --skyrim-panel: oklch(0.09 0.008 230 / 0.85);
-  --skyrim-border: oklch(0.38 0.04 78 / 0.6);
+  --skyrim-border: oklch(0.40 0.01 240 / 0.5);
 }
 
 /* No separate dark mode needed — the Skyrim theme is always dark */
@@ -122,8 +122,9 @@
   animation: fadeIn 0.4s ease-out forwards;
 }
 
+/* Efecto shimmer blanco estilo Skyrim para titulos */
 .gold-shimmer {
-  background: linear-gradient(90deg, #b8922a, #e8c96a, #f0d070, #e8c96a, #b8922a);
+  background: linear-gradient(90deg, #a0a0a0, #e8e8e8, #ffffff, #e8e8e8, #a0a0a0);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -131,6 +132,7 @@
   animation: shimmer 3s linear infinite;
 }
 
+/* Scrollbar personalizado estilo Skyrim */
 .skyrim-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
@@ -138,6 +140,6 @@
   background: oklch(0.12 0.01 240);
 }
 .skyrim-scrollbar::-webkit-scrollbar-thumb {
-  background: oklch(0.35 0.04 78);
+  background: oklch(0.45 0.01 240);
   border-radius: 2px;
 }
