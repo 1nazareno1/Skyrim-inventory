@@ -2,18 +2,19 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { inventoryData } from '@/components/skyrim/inventory-data'
+import { inventoryData, completedQuestsData } from '@/components/skyrim/inventory-data'
 import { QuestList } from '@/components/skyrim/quest-list'
 import { RingView } from '@/components/skyrim/ring-view'
 import { StatsCard } from '@/components/skyrim/stats-card'
 
 export function SkyrimInventory() {
+  const allItems = [...inventoryData, ...completedQuestsData]
   const [activeId, setActiveId] = useState(inventoryData[0].id)
   const [displayId, setDisplayId] = useState(inventoryData[0].id)
   const [visible, setVisible] = useState(true)
 
-  const activeItem = inventoryData.find((i) => i.id === activeId)!
-  const displayItem = inventoryData.find((i) => i.id === displayId)!
+  const activeItem = allItems.find((i) => i.id === activeId)!
+  const displayItem = allItems.find((i) => i.id === displayId)!
 
   function handleSelect(id: string) {
     if (id === activeId) return
@@ -98,7 +99,8 @@ export function SkyrimInventory() {
           aria-label="Lista de misiones"
         >
           <QuestList
-            items={inventoryData}
+            activeItems={inventoryData}
+            completedItems={completedQuestsData}
             activeId={activeId}
             onSelect={handleSelect}
           />

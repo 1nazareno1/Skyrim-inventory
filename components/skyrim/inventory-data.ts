@@ -13,6 +13,7 @@ export interface InventoryItem {
   lore: string
   enchantments: Enchantment[]
   ringName: string
+  completed?: boolean
 }
 
 export const inventoryData: InventoryItem[] = [
@@ -62,6 +63,39 @@ export const inventoryData: InventoryItem[] = [
       { icon: '💀', label: 'Marca del Destino', value: 'Daño mágico +35 pts' },
       { icon: '⚗️', label: 'Transmutación', value: 'Maná máximo +60 pts' },
       { icon: '🌑', label: 'Sombra Eterna', value: 'Invisibilidad por 30 segundos/día' },
+    ],
+  },
+]
+
+export const completedQuestsData: InventoryItem[] = [
+  {
+    id: 'civil',
+    questTitle: 'Civil',
+    location: 'Registro Municipal',
+    date: 'Fecha: 5 Sun\'s Dawn',
+    imageUrl: '/images/ring-lujan.jpg',
+    ringName: 'Documento de Unión',
+    completed: true,
+    lore:
+      'El antiguo pergamino del Registro Municipal sellado con la cera de los Ancianos. Este documento vincula dos almas bajo las leyes de los hombres, un contrato sagrado que trasciende las eras. Las firmas en su superficie brillan con una luz tenue, testimonio de un pacto inquebrantable.',
+    enchantments: [
+      { icon: '📜', label: 'Sello Oficial', value: 'Legitimidad +100%' },
+      { icon: '🏛️', label: 'Bendición Legal', value: 'Reconocimiento universal' },
+    ],
+  },
+  {
+    id: 'iglesia',
+    questTitle: 'Iglesia',
+    location: 'Templo de los Nueve',
+    date: 'Fecha: 15 Rain\'s Hand',
+    imageUrl: '/images/ring-campo.jpg',
+    ringName: 'Bendición Sagrada',
+    completed: true,
+    lore:
+      'Bajo los arcos del Templo de los Nueve, donde la luz divina atraviesa los vitrales ancestrales, se realizó la ceremonia sagrada. Los cánticos de los sacerdotes resonaron en las piedras milenarias mientras el incienso ascendía hacia los cielos. Una unión bendecida por los dioses.',
+    enchantments: [
+      { icon: '🕊️', label: 'Gracia Divina', value: 'Protección celestial permanente' },
+      { icon: '🔔', label: 'Campanas del Alba', value: 'Armonía espiritual +50' },
     ],
   },
 ]
