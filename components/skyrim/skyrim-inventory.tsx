@@ -164,7 +164,7 @@ export function SkyrimInventory() {
               aria-label="Lista de misiones"
             >
               <QuestList
-                activeItems={inventoryData}
+                activeItems={inventoryData.slice(1)}
                 completedItems={completedQuestsData}
                 activeId={activeId}
                 onSelect={handleSelect}

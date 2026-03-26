@@ -17,25 +17,25 @@ const imFellEnglish = IM_Fell_English({
 })
 
 export const metadata: Metadata = {
-  title: 'Anillo Legendario — Inventario de Skyrim',
+  title: 'Anillo de Dovah',
   description: 'El anillo legendario forjado en los confines del destino. Artefacto de poder incalculable.',
   generator: 'v0.app',
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
+        url: '/iconSK.jpg',
         media: '(prefers-color-scheme: light)',
       },
       {
-        url: '/icon-dark-32x32.png',
+        url: '/iconSK.jpg',
         media: '(prefers-color-scheme: dark)',
       },
       {
-        url: '/icon.svg',
+        url: '/iconSK.jpg',
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-/iconSK.jpg',
   },
 }
 
