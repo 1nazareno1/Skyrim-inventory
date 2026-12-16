@@ -18,9 +18,9 @@
 
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { inventoryData, completedQuestsData } from '@/components/skyrim/inventory-data'
+import { inventoryData, completedQuestsData, ringsData } from '@/components/skyrim/inventory-data'
 import { QuestList } from '@/components/skyrim/quest-list'
 import { RingView } from '@/components/skyrim/ring-view'
 import { ArmorView } from '@/components/skyrim/armor-view'
@@ -44,6 +44,16 @@ export function SkyrimInventory() {
   const [visible, setVisible] = useState(true)
   // Estado para mostrar/ocultar lista en mobile
   const [showMobileList, setShowMobileList] = useState(true)
+
+  // Abrir directo en Armadura si viene desde el QR (?tab=armadura)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tabParam = params.get('tab')?.toLowerCase()
+    if (tabParam === 'armadura') {
+      setActiveTab('Armadura')
+      setShowMobileList(true)
+    }
+  }, [])
 
   // Obtener item mostrado actualmente
   const displayItem = allItems.find((i) => i.id === displayId)!
@@ -144,7 +154,7 @@ export function SkyrimInventory() {
           /* ------------------------------------------------------------- */
           /* Vista de Armadura: Grilla de anillos + panel de detalle       */
           /* ------------------------------------------------------------- */
-          <ArmorView items={allItems} />
+          <ArmorView items={ringsData} />
         ) : activeTab === 'Misiones' ? (
           /* ------------------------------------------------------------- */
           /* Vista de Misiones: Lista lateral + anillo con lore            */

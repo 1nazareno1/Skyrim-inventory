@@ -197,4 +197,29 @@ export const completedQuestsData: InventoryItem[] = [
       { icon: '🔔', label: 'Campanas del Alba', value: 'Armonia espiritual +50' },
     ],
   },
+
+]
+// ---------------------------------------------------------------------
+// Datos: Anillos equipables (Vista Armadura)
+// ---------------------------------------------------------------------
+export const ringsData: InventoryItem[] = [
+  {
+    id: 'anillo-pacto-4',
+    questTitle: 'Anillo del Pacto +4',
+    location: 'La Plata',
+    date: 'Fecha: 4to Mes',
+    // 👇 Esta noche cambiá esto por el nombre real de la foto que subas a public/images/
+    imageUrl: '/images/anillo-pacto.png',
+    ringName: 'Anillo del Pacto +4',
+    lore:
+      'Forjado tras la misteriosa desaparición de una reliquia anterior. Este artefacto fue templado con cuatro gemas de alma —una por cada mes compartido— para vincularse de forma inseparable a su portadora. Quienes lo llevan aseguran que ningún jefe final ni lunes por la mañana puede quebrar este pacto.',
+    enchantments: [
+      { icon: '✨', label: 'Fortificar Vínculo (+4)', value: 'Regeneración de energía y buen humor al estar juntos.' },
+      { icon: '🛡️', label: 'Inmunidad al Olvido', value: 'Protección total contra la pérdida de reliquias.' },
+      { icon: '🍀', label: 'Protección de Travesía', value: 'Resistencia a la mala suerte y días difíciles.' },
+      { icon: '🔥', label: 'Llama Compartida', value: '+40% de suerte en cada nueva aventura de a dos.' },
+    ],
+  },
+  // Dovah queda segundo en la lista, reutilizando sus mismos datos
+  inventoryData[0],
 ]
