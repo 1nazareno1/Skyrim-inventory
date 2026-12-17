@@ -209,7 +209,7 @@ export const ringsData: InventoryItem[] = [
     location: 'La Plata',
     date: 'Fecha: 4to Mes',
     // 👇 Esta noche cambiá esto por el nombre real de la foto que subas a public/images/
-    imageUrl: '/images/anillo-pacto.png',
+    imageUrl: '/images/anillo-del-pacto.jpeg',
     ringName: 'Anillo del Pacto +4',
     lore:
       'Forjado tras la misteriosa desaparición de una reliquia anterior. Este artefacto fue templado con cuatro gemas de alma —una por cada mes compartido— para vincularse de forma inseparable a su portadora. Quienes lo llevan aseguran que ningún jefe final ni lunes por la mañana puede quebrar este pacto.',
